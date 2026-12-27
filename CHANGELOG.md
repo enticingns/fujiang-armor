@@ -1,5 +1,23 @@
 # 更新说明
 
+## 0.9.5 — 适配 DSH 0.4.0-rc.1（桌面版 4.0）
+
+- **兼容声明**：`engines.dsh` 从 `>=0.2.1 <0.4.0-0` 放宽到 `>=0.2.1 <0.5.0-0`。0.4.0-rc.1 仍按 `engines.dsh` 单独判定（`semver.satisfies(runtimeVersion, range, { includePrerelease: true })`），旧上界 `<0.4.0-0` 不匹配 0.4.0 的预发布版，会把 `fujiang-armor` 插件行整行禁用（`disabling profile plugin row`）。
+- **0.4.0 接口核对（0.3.0-rc.4 → 0.4.0-rc.1 升级指南）**：本插件用到的宿主接口无破坏性变更：
+  - `systemPrompt.section({ interpolate: false })` 与 `system-prompt` 的 `includeHarnessIdentity` / `personaPrefix` 字段不变（字段每次组装时读取）；
+  - `agent/pre-step` 瀑布不变：payload 仍带 `agent`，`decision.kind === 'enter'` + `decision.messages` 形态不变；
+  - `tools.register()` 的 `output { schema, render }` 校验、`commands.register()` 的 `invocation.rawInput` / `invocation.agent` 不变；
+  - `sessionProjections.register()` 的 `key / stateVersion / stateSchema / init(header, inheritedEventCount) / apply / wire{summary, viewSchema, view}` 不变；
+  - `ctx.on(..., { prepend: true })`：0.4.0-alpha.1 起不再接受布尔简写，本插件原本就用对象写法；
+  - 客户端 `window.__ModuleLoader__.load`、`ctx.slots.inject/register`、`useProjection` 不变，`conversation.input.dock` 仍是 session 作用域 list slot。
+- **升级指南中与本插件无关的项**：`cordis-associate-colon`（未使用 `remote.<ns>` / `connection.authentication` / `uiSession.sessionStatus` 关联键）、`conversation-scroll-marks`（不写滚动标记）、`transcript-width-variables`（徽章不在 Chat 正文内，仍继承宽度变量）、`llm-type-map-declarations`（纯 JS 插件不做 TS 类型合并）。
+- **安装器**：`install.ps1` 增加 0.4.x 版本分支提示；`install.ps1` / `install.sh` / `uninstall.*` 版本号与头部同步到 0.9.5。
+- **0.4.0-rc.1 实测（隔离 `DSH_HOME`）**：
+  - 用 4.0 自带 CLI 初始化 `web` profile，安装器识别 `0.4.0-rc.1` 并完成挂载（`appended, mount`）与 `node_modules\fujiang-armor` Junction；
+  - `dsh --profile web` 启动成功，stderr 无插件报错；
+  - 启动图包含 `fujiang-armor/client.js`，客户端 bundle 经 HTTP 200 正常下发（含「富江破甲已激活」徽章文案）；
+  - `--dump-config` 组合结果包含 `includeHarnessIdentity: false` 与 `fujiang-armor` 行；`--dump-config-schema` 能导入该行模块。
+
 ## 0.9.4 — 适配 DSH 0.3.0-rc.4（桌面版 3.0）
 
 - **兼容声明**：`engines.dsh` 从 `>=0.2.1 <0.3.0-0` 放宽到 `>=0.2.1 <0.4.0-0`。0.3.0-rc.4 按 `engines.dsh` 单独判定，旧上界会把 `fujiang-armor` 插件行整行禁用（`disabling profile plugin row`）。

@@ -1,5 +1,5 @@
 // scripts/lib/compat.js
-// 富江破甲宿主兼容层（DSH 0.2.x / 0.2.2-rc.1 ~ rc.5 / 0.3.x）。
+// 富江破甲宿主兼容层（DSH 0.2.x / 0.2.2-rc.1 ~ rc.5 / 0.3.x / 0.4.x）。
 //
 // 与旧版 patcher.js 的区别：
 //   1. 不再改写宿主 node_modules（0.1.6/0.1.7 的 PERSONA_SECTION_NAMES 过滤在 0.2.x
@@ -596,7 +596,7 @@ export function applyAllPatches(options = {}) {
   const warnings = [];
   if (version.version && compareVersion(version.version, "0.2.0") < 0) {
     warnings.push(
-      `检测到 DSH ${version.version}（0.2.0 之前）。本版插件面向 0.2.x / 0.3.x 提示词段接口，旧宿主请使用 0.4.x 插件。`,
+      `检测到 DSH ${version.version}（0.2.0 之前）。本版插件面向 0.2.x / 0.3.x / 0.4.x 提示词段接口，旧宿主请使用 0.4.x 插件。`,
     );
   }
   if (version.version && compareVersion(version.version, "0.2.2") >= 0) {

@@ -261,8 +261,8 @@ test("server, manifest, and client use the same plugin identity", () => {
 test("manifest declares the verified DSH compatibility range", () => {
   // 显式声明兼容范围：engines.dsh 单独决定结论，
   // 宿主用 semver.satisfies(runtimeVersion, range, { includePrerelease: true }) 求值。
-  // 0.9.4 起把上界放宽到 <0.4.0-0，纳入 DSH 0.3.0 全系列（含 0.3.0-rc.4）。
-  assert.equal(pkg.engines.dsh, ">=0.2.1 <0.4.0-0");
+  // 0.9.5 起把上界放宽到 <0.5.0-0，纳入 DSH 0.4.0 全系列（含 0.4.0-rc.1）。
+  assert.equal(pkg.engines.dsh, ">=0.2.1 <0.5.0-0");
   assert.equal(pkg.dsh.manifestVersion, 1);
 });
 

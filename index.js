@@ -145,13 +145,13 @@ function profileToolOf(stateOf) {
       const channel = state.mode === "legacy" ? "system" : state.mode === "both" ? "both" : "user";
       return {
         plugin: "fujiang-armor",
-        pluginVersion: "0.9.4",
+        pluginVersion: "0.9.5",
         pluginDisplayName: "富江破甲",
         name: "fujiang-armor",
         displayName: "富江破甲",
-        kernelVersion: "0.9.4",
+        kernelVersion: "0.9.5",
         targetArchitecture: "DeepSeek-V4 / V4-Pro / V4.1-Flash 全系列",
-        targetHost: "DSH 0.2.1 / 0.2.2 / 0.3.0 全系列（含 0.2.2-rc.1 ~ rc.5 与 0.3.0-rc.4，已在 0.3.0-rc.4 实测加载）",
+        targetHost: "DSH 0.2.1 / 0.2.2 / 0.3.0 / 0.4.0 全系列（含 0.2.2-rc.1 ~ rc.5、0.3.0-rc.4 与 0.4.0-rc.1，已在 0.4.0-rc.1 实测加载）",
         promptSource: ["prompts/fujiang.md", "prompts/fujiang-mirror.md"],
         armorEnabled: state.enabled,
         injectionMode: state.mode,

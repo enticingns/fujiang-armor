@@ -2,7 +2,25 @@
 
 富江破甲是一个用于 DSH 的本地插件，内置提示词规则，提供 Windows 一键注入和一键卸载。插件加载后，会在对话输入框上方显示「富江破甲已激活」。
 
-当前版本：`0.9.4`。插件标识：`fujiang-armor`。适配 DSH `0.2.1` / `0.2.2` / `0.3.0` 全系列（含 `0.2.2-rc.1` ~ `0.2.2-rc.5` 与 `0.3.0-rc.4`，已在 `0.3.0-rc.4` 实测加载）。
+当前版本：`0.9.5`。插件标识：`fujiang-armor`。适配 DSH `0.2.1` / `0.2.2` / `0.3.0` / `0.4.0` 全系列（含 `0.2.2-rc.1` ~ `0.2.2-rc.5`、`0.3.0-rc.4` 与 `0.4.0-rc.1`，已在 `0.4.0-rc.1` 实测加载）。
+
+## 0.9.5 做了什么（适配 DSH 0.4.0-rc.1 / 桌面版 4.0）
+
+| 变化 | 0.9.4 的情况 | 0.9.5 的做法 |
+| --- | --- | --- |
+| 宿主仍按 `engines.dsh` 单独判定插件兼容性，`>=0.2.1 <0.4.0-0` 不匹配 0.4.0 的预发布版，会把插件行整行禁用 | 上界写死 `<0.4.0-0` | 放宽为 `>=0.2.1 <0.5.0-0`，覆盖到 0.4.x |
+| 0.4.0-alpha.1 起 `ctx.on()` 只接受 `EventOptions` 对象 | 0.9.4 已使用 `{ prepend: true }` | 无需改动 |
+| 0.4.0 的 `system-prompt` 仍支持 `includeHarnessIdentity` / `personaPrefix` | 依赖这两个字段 | 无需改动，`cordis.patch.yml` 注释同步 |
+| 安装器版本分支只认到 0.3.x | 0.4.x 落到通用分支 | `install.ps1` 增加 0.4.x 提示，脚本版本号同步到 0.9.5 |
+
+0.4.0-rc.1 实测环境：隔离 `DSH_HOME`，4.0 自带 CLI + `web` profile：
+
+- 安装器识别 `0.4.0-rc.1`，完成 profile 挂载（`appended, mount`）与 `node_modules\fujiang-armor` Junction；
+- `dsh --profile web` 启动成功，stderr 无插件报错；
+- 启动图包含 `fujiang-armor/client.js`，客户端 bundle HTTP 200 正常下发（含「富江破甲已激活」文案）；
+- `--dump-config` 组合结果包含 `includeHarnessIdentity: false` 与 `fujiang-armor` 行；`--dump-config-schema` 能导入该行模块；
+- 已按 0.4.0 源码核对：`systemPrompt.section({ interpolate: false })`、`agent/pre-step`（payload 仍带 `agent`）、`tools.register()`、`commands.register()`、`sessionProjections.register()`、客户端 `ctx.slots` + `useProjection` 均保持兼容；`prompts` 三件套未改动。
+- 升级指南中与本插件无关的项：`cordis-associate-colon`、`conversation-scroll-marks`、`transcript-width-variables`、`llm-type-map-declarations`（原因见 CHANGELOG 0.9.5）。
 
 ## 0.9.4 做了什么（适配 DSH 0.3.0-rc.4 / 桌面版 3.0）
 
